@@ -11,7 +11,7 @@ export function useCodeNamesSound(){
  const prefs=useRef(settings),ctx=useRef<AudioContext|null>(null),buses=useRef<{master:GainNode;music:GainNode;effects:GainNode}|null>(null);
  const raw=useRef(new Map<Cue,Promise<ArrayBuffer|null>>()),decoded=useRef(new Map<Cue,Promise<AudioBuffer|null>>());
  const nodes=useRef(new Set<AudioBufferSourceNode>()),generation=useRef(0);
- const load=useCallback((cue:Cue)=>{let p=raw.current.get(cue);if(!p){p=fetch('/audio/codenames/'+cue+(cue==='actionShot'?'.wav':cue==='trapTrigger'?'.ogg':'.mp3')).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer()}).catch(()=>null);raw.current.set(cue,p)}return p},[]);
+ const load=useCallback((cue:Cue)=>{let p=raw.current.get(cue);if(!p){p=fetch('/audio/codenames/'+cue+(cue==='actionShot'||cue==='trapTrigger'?'.wav':'.mp3')).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer()}).catch(()=>null);raw.current.set(cue,p)}return p},[]);
  const decode=useCallback((cue:Cue,c:AudioContext)=>{let p=decoded.current.get(cue);if(!p){p=load(cue).then(data=>data?c.decodeAudioData(data.slice(0)):null).catch(()=>null);decoded.current.set(cue,p)}return p},[load]);
  const stop=useCallback(()=>{generation.current++;for(const n of nodes.current){try{n.stop()}catch{}}nodes.current.clear()},[]);
  const sync=useCallback(()=>{const c=ctx.current,g=buses.current,p=prefs.current;if(!c||!g)return;g.master.gain.setTargetAtTime(p.muted?0:.85,c.currentTime,.015);g.music.gain.setTargetAtTime(p.music/100,c.currentTime,.015);g.effects.gain.setTargetAtTime(p.effects/100,c.currentTime,.015)},[]);
