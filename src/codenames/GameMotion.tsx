@@ -11,8 +11,8 @@ const name=(team:Team)=>team==='red'?'الأحمر':'الأزرق';
 type Frame={key:string;previous:RoomState;card:BoardCard;color:CardColor;outcome:NonNullable<RoomState['lastReveal']>['outcome'];x:number;y:number;width:number;height:number;dx:number;dy:number;scale:number;duration:number};
 type Win={key:string;team:Team;own:boolean;reason:string|null;duration:number};
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-export function useGameMotion(s:RoomState,sound:GameSound){
- const previous=useRef<RoomState|null>(null),current=useRef(s);
+export function useGameMotion(s:RoomState,sound:GameSound,syncEpoch=0){
+ const previous=useRef<RoomState|null>(null),current=useRef(s),epoch=useRef(syncEpoch);
  const [frame,setFrame]=useState<Frame|null>(null),[win,setWin]=useState<Win|null>(null),[turn,setTurn]=useState<Team|null>(null);
  const timers=useRef<number[]>([]),active=useRef(false);
  const later=(cb:()=>void,ms:number)=>{const id=window.setTimeout(()=>{timers.current=timers.current.filter(n=>n!==id);cb()},ms);timers.current.push(id)};
@@ -25,6 +25,7 @@ export function useGameMotion(s:RoomState,sound:GameSound){
  useLayoutEffect(()=>{
   current.current=s;
   const old=previous.current;previous.current=s;
+  if(epoch.current!==syncEpoch){epoch.current=syncEpoch;clear();return}
   if(!old)return;
   if(old.round!==s.round||s.phase==='closed'){clear();return}
   if(document.hidden){clear();return}
@@ -65,7 +66,7 @@ export function useGameMotion(s:RoomState,sound:GameSound){
   else if(event.turn&&!event.clue&&!active.current)announceTurn();
   if(event.clue&&!active.current)sound.play('clue');
   else if(event.mark&&!active.current)sound.play('mark');
- },[s,sound.play,sound.stop]);
+ },[s,sound.play,sound.stop,syncEpoch]);
  return {frame,win,turn,locked:!!frame||!!win};
 }
 const colors={red:'أحمر',blue:'أزرق',neutral:'محايدة',assassin:'سوداء'};
