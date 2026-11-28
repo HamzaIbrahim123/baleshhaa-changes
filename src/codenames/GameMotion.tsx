@@ -67,7 +67,7 @@ export function useGameMotion(s:RoomState,sound:GameSound,syncEpoch=0){
   if(event.clue&&!active.current)sound.play('clue');
   else if(event.mark&&!active.current)sound.play('mark');
  },[s,sound.play,sound.stop,syncEpoch]);
- return {frame,win,turn,locked:!!frame||!!win};
+ return epoch.current!==syncEpoch?{frame:null,win:null,turn:null,locked:false}:{frame,win,turn,locked:!!frame||!!win};
 }
 const colors={red:'أحمر',blue:'أزرق',neutral:'محايدة',assassin:'سوداء'};
 const outcomes={correct:'تخمين صحيح',opponent:'كلمة الفريق الخصم',neutral:'بطاقة محايدة',assassin:'البطاقة السوداء'};
