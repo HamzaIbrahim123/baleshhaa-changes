@@ -1,0 +1,39 @@
+name: Bundle 56 multiplayer regression
+on:
+  push:
+    branches: [bundle-56-changes-only]
+    paths: ['.github/workflows/verify-bundle56.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compile protocol and parse changed TSX
+        run: |
+          npm install --no-save --no-package-lock esbuild@0.25.12 typescript@5.7.3
+          node_modules/.bin/tsc src/codenames/client.ts src/codenames/roomSync.ts --strict --target es2022 --module es2022 --lib es2022,dom --outDir /tmp/cn-compile
+          for f in src/codenames/*.tsx; do node_modules/.bin/esbuild "$f" --outfile=/tmp/cn-check.js; done
+          node_modules/.bin/esbuild src/codenames/gameEvents.ts --format=esm --outfile=/tmp/cn-compile/gameEvents.js
+      - name: Run engine, API, client, animation and recovery tests
+        run: |
+          CN_CLIENT_JS=/tmp/cn-compile/client.js CN_SYNC_JS=/tmp/cn-compile/roomSync.js CN_EVENTS_JS=/tmp/cn-compile/gameEvents.js node --test qa/codenames-engine.test.mjs qa/codenames-api.test.mjs qa/codenames-client.test.mjs qa/codenames-motion.test.mjs qa/codenames-sync.test.mjs
+      - name: Publish changes-only archive
+        run: |
+          rm -f Changes-Only.zip
+          zip -q Changes-Only.zip src/codenames/client.ts src/codenames/roomSync.ts src/codenames/CodeNamesBoard.tsx src/codenames/CodeNamesLobby.tsx src/codenames/GameMotion.tsx qa/codenames-sync.test.mjs
+          unzip -t Changes-Only.zip
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f Changes-Only.zip
+          git commit -m "Bundle 56 verified multiplayer changes only"
+          git push origin HEAD:bundle-56-changes-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle56-changes
+          path: Changes-Only.zip
