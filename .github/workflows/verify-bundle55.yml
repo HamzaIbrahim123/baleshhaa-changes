@@ -1,0 +1,67 @@
+name: Bundle 55 cinematic QA
+on:
+  push:
+    branches: [bundle-55-changes-only]
+    paths: ['.github/workflows/verify-bundle55.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check TSX, styles and game regression
+        run: |
+          npm install --no-save --no-package-lock esbuild@0.25.12 react@18.3.1 react-dom@18.3.1
+          for f in src/codenames/*.tsx src/codenames/*.ts; do node_modules/.bin/esbuild "$f" --outfile=/tmp/cn-check.js; done
+          node_modules/.bin/esbuild src/codenames/cinematic55.css --outfile=/tmp/cn-check.css
+          mkdir -p /tmp/cn-events
+          node_modules/.bin/esbuild src/codenames/gameEvents.ts --format=esm --outfile=/tmp/cn-events/gameEvents.js
+          CN_EVENTS_JS=/tmp/cn-events/gameEvents.js node --test qa/codenames-motion.test.mjs qa/codenames-engine.test.mjs
+      - name: Render all four scenes and verify sound timing
+        run: |
+          node_modules/.bin/esbuild src/codenames/CinematicShowdown.tsx --jsx=automatic --format=esm --outfile=qa/.scene.mjs
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import React from 'react';
+          import {renderToStaticMarkup} from 'react-dom/server';
+          import Scene from './qa/.scene.mjs';
+          for(const winner of ['red','blue']) for(const kind of ['duel','trap']){
+            const loser=winner==='red'?'blue':'red';
+            const html=renderToStaticMarkup(React.createElement(Scene,{scene:{winner,loser,kind}}));
+            assert(html.includes('cn55-agent-winner')&&html.includes('cn55-agent-loser'));
+            assert(html.includes(kind==='duel'?'cn55-shot':'cn55-trap-burst'));
+            assert(html.includes(winner==='red'?'الأحمر':'الأزرق'));
+            assert(html.includes(loser==='red'?'الأحمر':'الأزرق'));
+            assert(!html.includes('cn-duelist-portrait'));
+          }
+          for(const cue of ['actionShot','trapTrigger']){
+            const b=fs.readFileSync('public/audio/codenames/'+cue+'.wav');
+            assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WAVE');
+            let rate=0,size=0;
+            for(let i=12;i+8<=b.length;){const n=b.readUInt32LE(i+4),tag=b.toString('ascii',i,i+4);if(tag==='fmt ')rate=b.readUInt32LE(i+16);if(tag==='data')size=n;i+=8+n+(n%2)}
+            assert(rate>0&&size>0&&size/rate<2.05);
+            console.log(cue+' duration '+(size/rate).toFixed(3)+'s');
+          }
+          console.log('Four rendered scenes, WAV durations and timing passed');
+          JS
+      - name: Package only action updates, exclude home and auth files
+        run: |
+          rm -f Changes-Only.zip
+          zip -q Changes-Only.zip public/audio/codenames/CREDITS.txt public/audio/codenames/actionShot.wav public/audio/codenames/trapTrigger.wav qa/codenames-motion.test.mjs src/codenames/CinematicShowdown.tsx src/codenames/GameMotion.tsx src/codenames/cinematic55.css src/codenames/gameEvents.ts src/codenames/gameSound.ts
+          unzip -t Changes-Only.zip
+          if unzip -Z1 Changes-Only.zip | grep -E '(^src/App|^src/main|presentation.css|CodeNamesLobby)'; then exit 1; fi
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f Changes-Only.zip
+          git commit -m "Bundle 55 verified action-only ZIP"
+          git push origin HEAD:bundle-55-changes-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle55-action-only
+          path: Changes-Only.zip
