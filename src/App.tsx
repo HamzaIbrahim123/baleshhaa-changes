@@ -78,14 +78,14 @@ const FEATURED_GAMES=[
 ] as const;
 function useFeaturedRotation(paused=false){
  const [slide,setSlide]=useState(0);
- useEffect(()=>{const motion=window.matchMedia('(prefers-reduced-motion: reduce)');if(paused||motion.matches)return;const id=window.setTimeout(()=>setSlide(i=>(i+1)%FEATURED_GAMES.length),6500);return()=>window.clearTimeout(id)},[slide,paused]);
+ useEffect(()=>{const motion=window.matchMedia('(prefers-reduced-motion: reduce)');if(paused||motion.matches)return;const id=window.setTimeout(()=>setSlide(i=>(i+1)%FEATURED_GAMES.length),5000);return()=>window.clearTimeout(id)},[slide,paused]);
  return {slide,setSlide};
 }
 function HomeHero({onExplore,onSeenJeem,onLetters,onCodeNames}:{onExplore:()=>void;onSeenJeem:()=>void;onLetters:()=>void;onCodeNames:()=>void}){
- const [hover,setHover]=useState(false),[focused,setFocused]=useState(false);
- const {slide,setSlide}=useFeaturedRotation(hover||focused);const game=FEATURED_GAMES[slide],Art=game.Art;
+ const [focused,setFocused]=useState(false);
+ const {slide,setSlide}=useFeaturedRotation(focused);const game=FEATURED_GAMES[slide],Art=game.Art;
  const explore=game.id==='seen'?onSeenJeem:game.id==='letters'?onLetters:onCodeNames;
- return <section className={'home-hero home-hero--rotating home-hero--'+game.id} aria-label="الألعاب المميزة" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocus={()=>setFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setFocused(false)}}>
+ return <section className={'home-hero home-hero--rotating home-hero--'+game.id} aria-label="الألعاب المميزة" onFocus={()=>setFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setFocused(false)}}>
    <div className="home-hero__slide" key={game.id}><div className="hero-copy">
      <span className="eyebrow dark-eyebrow">{game.eyebrow}</span><h1>{game.title}</h1><h2>{game.subtitle}</h2><p>{game.description}</p>
      <div className="hero-actions"><Button kind="gold" onClick={game.id==='codenames'?onCodeNames:onExplore}>{game.id==='codenames'?'جرّب كود نيمز':'استعرض الألعاب'}</Button><Button kind="outline" onClick={game.id==='codenames'?onExplore:explore}>{game.id==='codenames'?'استعرض الألعاب':'استكشف اللعبة'}</Button></div>
@@ -114,7 +114,7 @@ export default function App(){
  const [balanceError,setBalanceError]=useState(false);
  const [openInfo,setOpenInfo]=useState<string|null>(null);
  const [matchDraft,setMatchDraft]=useState<TeamDraft>(initialTeamDraft);const [launchedMatch,setLaunchedMatch]=useState<MatchRecord|null>(null);const [activeExisting,setActiveExisting]=useState<MatchRecord|null>(null);const [starting,setStarting]=useState(false);const [toast,setToast]=useState('');const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
- const [slide,setSlide]=useState(0);const [mobileMenu,setMobileMenu]=useState(false);
+ const [mobileMenu,setMobileMenu]=useState(false);
  // These choices belong to one match draft, not to the account or catalogue.
  const previousAccountId=useRef<string|null|undefined>(undefined);
  const resetMatchDraft=()=>{
@@ -142,7 +142,7 @@ export default function App(){
  },[user?.id]);
  const [soundEnabled,setSoundEnabled]=useState<boolean>(()=>{try{return localStorage.getItem('baleshhaa:sound')!=='off'}catch{return true}});
  useEffect(()=>{try{localStorage.setItem('baleshhaa:sound',soundEnabled?'on':'off')}catch{/* Storage may be blocked. */}},[soundEnabled]);
- useEffect(()=>{const i=setInterval(()=>setSlide(n=>(n+1)%4),5200);return()=>clearInterval(i)},[]);
+
  useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});setMobileMenu(false)},[page]);
  useEffect(()=>{let mounted=true;apiAuth.me().then(r=>{if(mounted)setUser(r.user)}).catch(()=>{if(mounted)setUser(null)});return()=>{mounted=false}},[]);
  useEffect(()=>{
