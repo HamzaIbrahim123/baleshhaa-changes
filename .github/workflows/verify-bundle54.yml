@@ -1,0 +1,52 @@
+name: Bundle 54 presentation QA
+on:
+  push:
+    branches: [bundle-54-changes-only]
+    paths: ['.github/workflows/verify-bundle54.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Parse changed TSX and CSS and run event and rules regression
+        run: |
+          npm install --no-save --no-package-lock esbuild@0.25.12
+          for f in src/App.tsx src/codenames/*.tsx src/codenames/*.ts; do node_modules/.bin/esbuild "$f" --outfile=/tmp/cn-check.js; done
+          for f in src/codenames/presentation.css src/codenames/showdown.css; do node_modules/.bin/esbuild "$f" --outfile=/tmp/cn-check.css; done
+          mkdir -p /tmp/cn-events
+          node_modules/.bin/esbuild src/codenames/gameEvents.ts --format=esm --outfile=/tmp/cn-events/gameEvents.js
+          CN_EVENTS_JS=/tmp/cn-events/gameEvents.js node --test qa/codenames-motion.test.mjs qa/codenames-engine.test.mjs
+      - name: Verify featured game routing and absence of auth dots
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import fs from 'node:fs';
+          const app=fs.readFileSync('src/App.tsx','utf8');
+          const auth=app.slice(app.indexOf('function AuthGameVisual'),app.indexOf('function BasePanel'));
+          assert(auth.includes('useFeaturedRotation()'));
+          assert(!auth.includes('home-hero__dot'));
+          assert(app.includes("id:'codenames'"));
+          assert(app.includes("onCodeNames={()=>go('codenames')}"));
+          assert(app.includes('FEATURED_GAMES.map'));
+          assert(fs.readFileSync('src/codenames/CodeNamesLobby.tsx','utf8').includes('cn-auth-brief'));
+          console.log('Shared carousel, Code Names CTA and auth without dots verified');
+          JS
+      - name: Publish changes-only archive
+        run: |
+          rm -f Changes-Only.zip
+          zip -q Changes-Only.zip src/App.tsx src/codenames/CodeNamesLobby.tsx src/codenames/CodeNamesHeroArt.tsx src/codenames/presentation.css src/codenames/GameMotion.tsx src/codenames/gameEvents.ts src/codenames/showdown.css qa/codenames-motion.test.mjs
+          unzip -t Changes-Only.zip
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f Changes-Only.zip
+          git commit -m "Bundle 54 verified changes-only ZIP"
+          git push origin HEAD:bundle-54-changes-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle54-changes
+          path: Changes-Only.zip
