@@ -1,0 +1,40 @@
+name: Bundle 57 responsive browser QA
+on:
+  push:
+    branches: [bundle-57-changes-only]
+    paths: ['.github/workflows/verify-bundle57.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock react@19.0.0 react-dom@19.0.0 vite@6.4.1 tailwindcss@4.1.18 @tailwindcss/vite@4.1.18 @playwright/test@1.58.2 typescript@5.7.3 @types/react@19 @types/react-dom@19
+          npx playwright install --with-deps chromium
+      - name: Type-check real Code Names components
+        run: npx tsc --noEmit --strict --skipLibCheck --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --lib es2022,dom src/codenames/*.tsx src/codenames/*.ts qa/responsive57-fixture.tsx
+      - name: Playwright responsive QA
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bundle57-responsive-browser-results
+          path: |
+            test-results/
+            qa-results.json
+      - name: Package changed production files only
+        run: |
+          zip -q Changes-Only.zip src/codenames/CodeNamesBoard.tsx src/codenames/CodeNamesLobby.tsx src/codenames/responsive57.css
+          unzip -t Changes-Only.zip
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f Changes-Only.zip
+          git commit -m "Bundle 57 verified responsive changes only"
+          git push origin HEAD:bundle-57-changes-only
