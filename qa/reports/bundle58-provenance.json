@@ -1,0 +1,11 @@
+{
+  "bundle": 58,
+  "primaryRunId": 46509372853,
+  "secondaryRunId": 46509413247,
+  "primary": "All three stages completed; 1811 HTTP requests including setup/ramp/cleanup, zero errors; 7/7 rooms closed.",
+  "secondary": "An overlapping workflow was triggered by the workflow-file update; it completed 8 and 20 player stages, then stopped on a 429 join response while ramping toward 28. 6/6 rooms closed. No rate-limit bypass or retry.",
+  "scope": "Short QA API load test, not production capacity or browser rendering; overlapping runs mean not an isolated capacity benchmark.",
+  "workflowStatus": "Primary workload succeeded but its report push was rejected as non-fast-forward because the other run had already committed its report. Both reports preserved here without rerunning.",
+  "primaryReport": "qa/reports/bundle58-results.json",
+  "secondaryReport": "qa/reports/bundle58-rate-limit-results.json"
+}
