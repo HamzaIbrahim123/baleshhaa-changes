@@ -1,4 +1,4 @@
-name: Bundle 58 bounded QA load test
+name: Bundle 58 live bounded QA load test
 on:
   push:
     branches: [bundle-58-changes-only]
