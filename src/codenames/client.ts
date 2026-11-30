@@ -59,5 +59,5 @@ export const cnApi={
  create:(timed:boolean,memberToken:string,account:string)=>request<Room>(CN_API,'/rooms',{timed,memberToken},account),
  join:(code:string,name:string,memberToken:string,account?:string)=>request<Room>(CN_API,`/rooms/${code}/join`,{name,memberToken},undefined,account),
  state:(code:string,token:string,signal?:AbortSignal)=>request<Room>(CN_API,`/rooms/${code}/state`,undefined,token,undefined,signal),
- command:(code:string,token:string,revision:number,command:Command,account?:string,commandId=crypto.randomUUID())=>request<Room>(CN_API,`/rooms/${code}/commands`,{commandId,expectedRevision:revision,command},token,account),
+ command:(code:string,token:string,revision:number,command:Command,account?:string,commandId:string=crypto.randomUUID())=>request<Room>(CN_API,`/rooms/${code}/commands`,{commandId,expectedRevision:revision,command},token,account),
 };
