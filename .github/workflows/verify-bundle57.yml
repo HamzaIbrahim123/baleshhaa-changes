@@ -31,7 +31,7 @@ jobs:
             qa-results.json
       - name: Package changed production files only
         run: |
-          zip -q Changes-Only.zip src/codenames/CodeNamesBoard.tsx src/codenames/CodeNamesLobby.tsx src/codenames/responsive57.css
+          zip -q Changes-Only.zip src/codenames/CodeNamesBoard.tsx src/codenames/CodeNamesLobby.tsx src/codenames/responsive57.css src/codenames/client.ts
           unzip -t Changes-Only.zip
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
