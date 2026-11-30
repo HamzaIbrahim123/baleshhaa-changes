@@ -1,0 +1,485 @@
+{
+  "environment": "Neon QA only",
+  "durationSeconds": 90,
+  "roomsCreated": 6,
+  "roomsClosed": 6,
+  "temporaryAccountCreated": true,
+  "completed": [
+    "8 players",
+    "20 players"
+  ],
+  "hardStop": "Server rate limit reached; no bypass or retry",
+  "issues": [
+    "Server rate limit reached; no bypass or retry"
+  ],
+  "maxInFlight": 10,
+  "totalRequests": 927,
+  "stages": {
+    "8 players": {
+      "requests": 220,
+      "errors": 0,
+      "errorPct": 0,
+      "http": {
+        "n": 220,
+        "min": 140,
+        "avg": 152,
+        "p50": 146,
+        "p95": 155,
+        "max": 493
+      },
+      "poll": {
+        "n": 205,
+        "min": 140,
+        "avg": 151,
+        "p50": 145,
+        "p95": 153,
+        "max": 493
+      },
+      "commands": {
+        "n": 15,
+        "min": 148,
+        "avg": 168,
+        "p50": 152,
+        "p95": 383,
+        "max": 383
+      },
+      "sync": {
+        "n": 45,
+        "min": 200,
+        "avg": 882,
+        "p50": 858,
+        "p95": 1469,
+        "max": 1472
+      },
+      "expectedSync": 45,
+      "byKind": {
+        "state": {
+          "n": 205,
+          "min": 140,
+          "avg": 151,
+          "p50": 145,
+          "p95": 153,
+          "max": 493,
+          "errors": 0
+        },
+        "give_clue": {
+          "n": 3,
+          "min": 148,
+          "avg": 152,
+          "p50": 149,
+          "p95": 159,
+          "max": 159,
+          "errors": 0
+        },
+        "toggle_mark": {
+          "n": 6,
+          "min": 148,
+          "avg": 151,
+          "p50": 152,
+          "p95": 153,
+          "max": 153,
+          "errors": 0
+        },
+        "confirm_guess": {
+          "n": 4,
+          "min": 149,
+          "avg": 209,
+          "p50": 150,
+          "p95": 383,
+          "max": 383,
+          "errors": 0
+        },
+        "skip": {
+          "n": 2,
+          "min": 157,
+          "avg": 158,
+          "p50": 157,
+          "p95": 159,
+          "max": 159,
+          "errors": 0
+        }
+      },
+      "statuses": {
+        "200": 220
+      },
+      "errorCodes": {}
+    },
+    "20 players": {
+      "requests": 541,
+      "errors": 0,
+      "errorPct": 0,
+      "http": {
+        "n": 541,
+        "min": 139,
+        "avg": 181,
+        "p50": 149,
+        "p95": 357,
+        "max": 922
+      },
+      "poll": {
+        "n": 503,
+        "min": 139,
+        "avg": 181,
+        "p50": 149,
+        "p95": 357,
+        "max": 922
+      },
+      "commands": {
+        "n": 38,
+        "min": 148,
+        "avg": 181,
+        "p50": 158,
+        "p95": 364,
+        "max": 365
+      },
+      "sync": {
+        "n": 112,
+        "min": 169,
+        "avg": 824,
+        "p50": 769,
+        "p95": 1465,
+        "max": 1547
+      },
+      "expectedSync": 114,
+      "byKind": {
+        "state": {
+          "n": 503,
+          "min": 139,
+          "avg": 181,
+          "p50": 149,
+          "p95": 357,
+          "max": 922,
+          "errors": 0
+        },
+        "toggle_mark": {
+          "n": 14,
+          "min": 149,
+          "avg": 173,
+          "p50": 158,
+          "p95": 365,
+          "max": 365,
+          "errors": 0
+        },
+        "give_clue": {
+          "n": 6,
+          "min": 153,
+          "avg": 194,
+          "p50": 156,
+          "p95": 364,
+          "max": 364,
+          "errors": 0
+        },
+        "confirm_guess": {
+          "n": 13,
+          "min": 148,
+          "avg": 181,
+          "p50": 156,
+          "p95": 328,
+          "max": 328,
+          "errors": 0
+        },
+        "skip": {
+          "n": 5,
+          "min": 151,
+          "avg": 191,
+          "p50": 158,
+          "p95": 311,
+          "max": 311,
+          "errors": 0
+        }
+      },
+      "statuses": {
+        "200": 541
+      },
+      "errorCodes": {}
+    },
+    "28 players": {
+      "requests": 0,
+      "errors": 0,
+      "errorPct": null,
+      "http": {
+        "n": 0,
+        "min": null,
+        "avg": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "poll": {
+        "n": 0,
+        "min": null,
+        "avg": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "commands": {
+        "n": 0,
+        "min": null,
+        "avg": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sync": {
+        "n": 0,
+        "min": null,
+        "avg": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "expectedSync": 0,
+      "byKind": {},
+      "statuses": {},
+      "errorCodes": {}
+    }
+  },
+  "setup": {
+    "requests": 2,
+    "errors": 0,
+    "errorPct": 0,
+    "http": {
+      "n": 2,
+      "min": 529,
+      "avg": 595,
+      "p50": 529,
+      "p95": 661,
+      "max": 661
+    },
+    "poll": {
+      "n": 0,
+      "min": null,
+      "avg": null,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "commands": {
+      "n": 2,
+      "min": 529,
+      "avg": 595,
+      "p50": 529,
+      "p95": 661,
+      "max": 661
+    },
+    "sync": {
+      "n": 0,
+      "min": null,
+      "avg": null,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "expectedSync": 0,
+    "byKind": {
+      "health": {
+        "n": 1,
+        "min": 529,
+        "avg": 529,
+        "p50": 529,
+        "p95": 529,
+        "max": 529,
+        "errors": 0
+      },
+      "register": {
+        "n": 1,
+        "min": 661,
+        "avg": 661,
+        "p50": 661,
+        "p95": 661,
+        "max": 661,
+        "errors": 0
+      }
+    },
+    "statuses": {
+      "200": 1,
+      "201": 1
+    },
+    "errorCodes": {}
+  },
+  "ramp": {
+    "requests": 152,
+    "errors": 1,
+    "errorPct": 0.66,
+    "http": {
+      "n": 152,
+      "min": 131,
+      "avg": 166,
+      "p50": 150,
+      "p95": 275,
+      "max": 522
+    },
+    "poll": {
+      "n": 99,
+      "min": 140,
+      "avg": 162,
+      "p50": 148,
+      "p95": 275,
+      "max": 522
+    },
+    "commands": {
+      "n": 53,
+      "min": 131,
+      "avg": 173,
+      "p50": 153,
+      "p95": 413,
+      "max": 452
+    },
+    "sync": {
+      "n": 18,
+      "min": 220,
+      "avg": 786,
+      "p50": 536,
+      "p95": 2060,
+      "max": 2060
+    },
+    "expectedSync": 18,
+    "byKind": {
+      "create": {
+        "n": 6,
+        "min": 145,
+        "avg": 149,
+        "p50": 147,
+        "p95": 154,
+        "max": 154,
+        "errors": 0
+      },
+      "join": {
+        "n": 16,
+        "min": 131,
+        "avg": 205,
+        "p50": 151,
+        "p95": 452,
+        "max": 452,
+        "errors": 1
+      },
+      "state": {
+        "n": 99,
+        "min": 140,
+        "avg": 162,
+        "p50": 148,
+        "p95": 275,
+        "max": 522,
+        "errors": 0
+      },
+      "select_slot": {
+        "n": 20,
+        "min": 148,
+        "avg": 161,
+        "p50": 153,
+        "p95": 195,
+        "max": 215,
+        "errors": 0
+      },
+      "start": {
+        "n": 5,
+        "min": 155,
+        "avg": 168,
+        "p50": 161,
+        "p95": 208,
+        "max": 208,
+        "errors": 0
+      },
+      "give_clue": {
+        "n": 3,
+        "min": 154,
+        "avg": 157,
+        "p50": 156,
+        "p95": 160,
+        "max": 160,
+        "errors": 0
+      },
+      "confirm_guess": {
+        "n": 2,
+        "min": 153,
+        "avg": 157,
+        "p50": 153,
+        "p95": 160,
+        "max": 160,
+        "errors": 0
+      },
+      "toggle_mark": {
+        "n": 1,
+        "min": 151,
+        "avg": 151,
+        "p50": 151,
+        "p95": 151,
+        "max": 151,
+        "errors": 0
+      }
+    },
+    "statuses": {
+      "200": 130,
+      "201": 21,
+      "429": 1
+    },
+    "errorCodes": {
+      "RATE_LIMITED": 1
+    }
+  },
+  "cleanup": {
+    "requests": 12,
+    "errors": 0,
+    "errorPct": 0,
+    "http": {
+      "n": 12,
+      "min": 147,
+      "avg": 223,
+      "p50": 156,
+      "p95": 461,
+      "max": 461
+    },
+    "poll": {
+      "n": 6,
+      "min": 147,
+      "avg": 190,
+      "p50": 147,
+      "p95": 405,
+      "max": 405
+    },
+    "commands": {
+      "n": 6,
+      "min": 156,
+      "avg": 255,
+      "p50": 158,
+      "p95": 461,
+      "max": 461
+    },
+    "sync": {
+      "n": 0,
+      "min": null,
+      "avg": null,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "expectedSync": 0,
+    "byKind": {
+      "state": {
+        "n": 6,
+        "min": 147,
+        "avg": 190,
+        "p50": 147,
+        "p95": 405,
+        "max": 405,
+        "errors": 0
+      },
+      "end_game": {
+        "n": 6,
+        "min": 156,
+        "avg": 255,
+        "p50": 158,
+        "p95": 461,
+        "max": 461,
+        "errors": 0
+      }
+    },
+    "statuses": {
+      "200": 12
+    },
+    "errorCodes": {}
+  },
+  "syncDefinition": "Elapsed from command request start until another player receives revision >= accepted revision. Not animation or browser timing.",
+  "stageSeconds": 35
+}
