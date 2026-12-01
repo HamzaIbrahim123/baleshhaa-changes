@@ -18,7 +18,7 @@ function check(label,ok){results.push({label,passed:!!ok});console.log(label,ok?
 const qa=(path,opts)=>call(QA,path,opts);
 const state=(i,account=i===0?host:i===1?second:undefined)=>qa('/rooms/'+room+'/state',{bearer:tokens[i],account});
 const command=(i,revision,cmd,account=i===0?host:i===1?second:undefined,id=randomUUID())=>qa('/rooms/'+room+'/commands',{method:'POST',bearer:tokens[i],account,body:{expectedRevision:revision,commandId:id,command:cmd}});
-async function register(prefix){const cred={displayName:'CN60 QA '+prefix,username:prefix+randomBytes(5).toString('hex'),password:randomBytes(24).toString('hex')};const r=await call(AUTH,'/auth/register',{method:'POST',body:cred});check('QA register '+prefix,[200,201].includes(r.status)&&!!r.body?.token);return {cred,token:r.body.token}}
+async function register(prefix){const cred={displayName:'CN60 QA '+prefix,username:prefix+randomBytes(5).toString('hex'),password:randomBytes(24).toString('hex')};const r=await call(AUTH,'/auth/register',{method:'POST',body:cred});console.log('QA registration status',r.status,'code',r.body?.error?.code??'none');check('QA register '+prefix,[200,201].includes(r.status)&&!!r.body?.token);return {cred,token:r.body.token}}
 try{
  let r=await call(PROD,'/health');check('production health uses restricted DB, public release off',r.status===200&&r.body?.releaseEnabled===false&&r.origin===ORIGIN);
  r=await call(PROD,'/rooms',{method:'POST',body:{timed:false,memberToken:tokens[0]}});check('production create denied while release is off',r.status===503&&r.body?.error?.code==='RELEASE_DISABLED');

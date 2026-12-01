@@ -1,4 +1,4 @@
-name: Bundle 60 live security and performance preflight
+name: Bundle 60 live preflight (registration diagnostics)
 on:
   push:
     branches: [bundle-60-changes-only]
