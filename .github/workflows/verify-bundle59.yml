@@ -1,4 +1,4 @@
-name: Bundle 59 authentication QA
+name: Bundle 59 authentication QA verified navigation
 on:
   push:
     branches: [bundle-59-changes-only]

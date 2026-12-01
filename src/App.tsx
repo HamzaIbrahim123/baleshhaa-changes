@@ -138,7 +138,7 @@ export default function App(){
      setBalanceError(false);
      // Auth restoration must not send a dedicated spectator tab to Home.
      // Explicit login/logout handlers still handle their own navigation.
-     setPage(current => current==='letters-local-viewer' || current==='letters-viewer' || current==='codenames' ? current : 'home');
+     setPage(current => current==='letters-local-viewer' || current==='letters-viewer' || current==='codenames' || ((current==='login'||current==='register')&&cnReturn.current!==null) ? current : 'home');
    }
    previousAccountId.current=currentId;
  },[user?.id]);
@@ -350,8 +350,8 @@ const navbar=<header className="navbar"><div className="container navbar-inner">
        <img src={game.image} alt={'صورة لعبة '+game.title}/>
        <h3>{game.title}</h3>
        <p>{game.description}</p>
-       <span className={'status '+(enabled?'status-yes':'')}>{cn?'نسخة تجريبية (QA)':letters?'غرف وأسئلة حقيقية':enabled?'متاح':'قريبًا'}</span>
-       <Button disabled={!enabled} onClick={()=>{if(cn)go('codenames');else if(letters)go('letters');else openSetup();}}>{cn?'جرّب النسخة التجريبية':enabled?'استكشف اللعبة':'قريبًا'}</Button>
+       <span className={'status '+(enabled?'status-yes':'')}>{cn?(CN_PRODUCTION_ENABLED?'متاح':'نسخة تجريبية (QA)'):letters?'غرف وأسئلة حقيقية':enabled?'متاح':'قريبًا'}</span>
+       <Button disabled={!enabled} onClick={()=>{if(cn)go('codenames');else if(letters)go('letters');else openSetup();}}>{cn?(CN_PRODUCTION_ENABLED?'استكشف اللعبة':'جرّب النسخة التجريبية'):enabled?'استكشف اللعبة':'قريبًا'}</Button>
      </article>;
    })}</div>
   </section>
