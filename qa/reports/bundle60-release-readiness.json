@@ -1,0 +1,50 @@
+{
+  "bundle": 60,
+  "status": "BLOCKED_FOR_RELEASE",
+  "production": {
+    "branch": "br-autumn-pond-b92zfumu",
+    "function": "baleshhaacodenames",
+    "deployment": 1,
+    "releaseEnabled": false,
+    "migrationsApplied": [
+      "005",
+      "006",
+      "007",
+      "008",
+      "009"
+    ],
+    "wordCount": 2778,
+    "enabledWords": 2239,
+    "wordBankMatchesQA": true,
+    "rlsTables": 5,
+    "runtimeRole": "baleshhaa_cn_runtime",
+    "canReadPublicUsers": false,
+    "canReadPublicSessions": false,
+    "canDeleteRooms": false,
+    "canEditWords": false,
+    "invalidSessionMatches": 0,
+    "liveHealth": true,
+    "closedCreateDenied": true,
+    "closedStateDenied": true,
+    "wrongOriginDenied": true
+  },
+  "unitTests": {
+    "passed": 73,
+    "failed": 0,
+    "run": 46734833427
+  },
+  "live": {
+    "firstRun": 46735726039,
+    "secondRun": 46736084611,
+    "passed": 5,
+    "failed": 1,
+    "blockingStage": "QA auth registration",
+    "httpStatus": 500,
+    "errorCode": "SERVER_ERROR",
+    "postAuthGameplay": "not executed",
+    "load": "not executed",
+    "qaPreflightFunction": "cnreleaseqa",
+    "qaPreflightClosure": "attempt blocked; not verified closed"
+  },
+  "releaseGate": "Do not enable production server or client flags until live QA succeeds. No production game/account was created."
+}
