@@ -1,0 +1,46 @@
+name: Bundle 60 security and production function build
+on:
+  push:
+    branches: [bundle-60-changes-only]
+    paths: ['.github/workflows/verify-bundle60.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bundle60
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install test dependencies
+        run: npm install --no-save --no-package-lock typescript@5.7.3
+      - name: Compile client regressions
+        run: npx tsc --strict --skipLibCheck --target es2022 --module es2022 --lib es2022,dom --rootDir src --outDir /tmp/cn60 src/codenames/client.ts src/codenames/roomSync.ts src/codenames/gameEvents.ts src/codenames/productionConfig.ts src/api.ts
+      - name: Security and regression tests
+        env:
+          CN_CLIENT_JS: /tmp/cn60/codenames/client.js
+          CN_SYNC_JS: /tmp/cn60/codenames/roomSync.js
+          CN_EVENTS_JS: /tmp/cn60/codenames/gameEvents.js
+          CN_CONFIG_JS: /tmp/cn60/codenames/productionConfig.js
+          MAIN_API_JS: /tmp/cn60/api.js
+        run: node --test qa/codenames-*.test.mjs
+      - name: Build self-contained Neon Function
+        working-directory: backend/codenames
+        run: |
+          npm install --no-package-lock
+          npm install --no-save --no-package-lock esbuild@0.25.12
+          node build-function.mjs
+          unzip -t ../build/codenames-function.zip
+          node --check ../build/codenames-function/index.mjs
+      - name: Preserve build on changes branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f backend/build/codenames-function.zip
+          git commit -m "Bundle 60 verified function build"
+          git push origin HEAD:bundle-60-changes-only
