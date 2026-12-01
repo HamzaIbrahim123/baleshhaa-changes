@@ -1,0 +1,175 @@
+/* Bundle 57 — scoped Code Names responsiveness. Desktop >1100px retains the original board. */
+@media(max-width:1100px){
+ .cn-shell .cn-content{padding-inline:clamp(12px,2vw,24px);min-width:0}
+ .cn-shell .cn-header{min-width:0;gap:8px}
+ .cn-shell .cn-brand{min-width:0;flex:1}
+ .cn-shell .cn-sound-toggle{width:44px;min-width:44px;height:44px;flex:none}
+ .cn-shell .cn-header>.btn{min-height:44px;padding:8px 13px;flex:none}
+ .cn-shell .cn-game,.cn-shell .cn-game-layout,.cn-shell .cn-board-area,.cn-shell .cn-game-sidebar{min-width:0}
+ .cn-shell .cn-game-layout{grid-template-columns:minmax(0,1fr) minmax(225px,270px)}
+ .cn-shell .cn-word-card{height:112px;padding:4px}
+ .cn-shell .cn-card-word{font-size:clamp(12px,1.65vw,17px);padding:4px 2px;line-height:1.25;overflow-wrap:anywhere}
+ .cn-shell .cn-card-select{padding:3px;align-items:flex-end}
+ .cn-shell .cn-revealed .cn-card-select{align-items:center}
+ .cn-shell .cn-card-top{top:3px;inset-inline:2px;min-height:44px}
+ .cn-shell .cn-card-confirm{width:44px;height:44px;flex:none;padding:8px}
+ .cn-shell .cn-card-top:has(.cn-card-confirm){justify-content:center}
+ .cn-shell .cn-card-top:has(.cn-card-confirm) .cn-card-spacer{display:none}
+ .cn-shell .cn-card-top:has(.cn-card-confirm) .cn-mark{position:absolute;top:0;left:0;width:13px;height:13px;z-index:1}
+ .cn-shell .cn-count-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .cn-shell .cn-count-options button{height:44px;font-size:14px}
+ .cn-shell .cn-game .btn,.cn-shell .cn-invite-card .btn{min-height:44px}
+ .cn-shell .cn-board-rules,.cn-shell .cn-remove{min-height:44px}
+ .cn-shell .cn-game-result>div{min-width:0}
+ .cn-shell .cn-round-role b,.cn-shell .cn-notice,.cn-shell .cn-alert,.cn-shell .cn-role-heading,.cn-shell .cn-lobby-actions,.cn-shell .cn-unassigned{overflow-wrap:anywhere}
+ .cn-shell .cn-turn-panel input,.cn-shell .cn-form input{font-size:16px;min-height:44px}
+ .cn-shell .cn-workspace{min-width:0}
+ .cn-shell .cn-dialog{max-height:calc(100dvh - 32px);overflow:auto}
+ .cn-shell .cn-dialog>div>.btn{flex:1;min-width:0}
+ .cn-shell .cn-qa-banner button{min-height:36px}
+ .cn-shell .cn-invite-card input{min-height:44px}
+ .cn-shell .cn-role>.btn{min-height:44px;padding-inline:8px}
+ .cn-shell .cn-agent-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:448px;align-items:center;margin-inline:auto}
+ .cn-shell .cn-agent{width:100%;min-width:0;height:auto;aspect-ratio:1.625;grid-template-rows:minmax(0,1fr) 20px}
+ .cn-shell .cn-agent-crop{width:100%;height:100%;min-height:0}
+ .cn-shell .cn-agent-crop img{position:static;width:100%;height:100%;object-fit:cover;max-width:100%}
+ .cn-shell .cn-invite-card>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cn-shell .cn-panel h2{overflow-wrap:anywhere}
+}
+@media(max-width:900px){
+ .cn-shell .cn-game-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .cn-shell .cn-game-sidebar{display:contents}
+ .cn-shell .cn-turn-panel{grid-row:1}
+ .cn-shell .cn-board-area{grid-row:2}
+ .cn-shell .cn-game-log{grid-row:3}
+ .cn-shell .cn-card-grid{gap:6px}
+ .cn-shell .cn-word-card{height:clamp(100px,16vw,118px)}
+ .cn-shell .cn-card-word{font-size:clamp(12px,2.1vw,18px)}
+ .cn-shell .cn-turn-panel .cn-count-options{grid-template-columns:repeat(9,minmax(0,1fr))}
+ .cn-shell .cn-game-result{flex-direction:column;align-items:stretch}
+ .cn-shell .cn-result-actions>.btn{flex:1}
+ .cn-shell .cn-result-actions>small{flex-basis:100%}
+ .cn-shell .cn-game-log .cn-log-scroll{max-height:240px}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-turn-panel{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-turn-panel>header,.cn-shell .cn-game[data-cn-phase="guess"] .cn-current-clue{grid-column:1/-1}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-current-clue{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px}
+ .cn-shell .cn-current-clue strong{font-size:clamp(18px,3.3vw,24px)}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-turn-panel>.btn{grid-column:1;min-width:0}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-board-rules{grid-column:2;justify-self:end;white-space:nowrap}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-turn-panel>.cn-board-rules:only-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .cn-shell .cn-content{padding:12px max(10px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:12px}
+ .cn-shell .cn-header{gap:6px;padding-bottom:0}
+ .cn-shell .cn-serial{display:none}
+ .cn-shell .cn-brand{font-size:20px}
+ .cn-shell .cn-header>.btn{padding:7px 9px}
+ .cn-shell .cn-qa-banner{gap:4px 8px;padding:7px 9px;font-size:11px}
+ .cn-shell .cn-qa-banner small{font-size:10px}
+ .cn-shell .cn-qa-banner button{margin-inline-start:0;min-height:36px}
+ .cn-shell .cn-heading h1{font-size:25px}
+ .cn-shell .cn-heading p,.cn-shell .cn-panel p{font-size:13px}
+ .cn-shell .cn-panel{padding:12px;gap:10px}
+ .cn-shell .cn-panel h2{font-size:20px}
+ .cn-shell .cn-score-row{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cn-shell .cn-game-score{padding:7px;gap:4px;align-items:center}
+ .cn-shell .cn-score-text b{font-size:12px}
+ .cn-shell .cn-game-score small{font-size:10px}
+ .cn-shell .cn-score-counter{min-width:29px}
+ .cn-shell .cn-score-counter strong{font-size:22px}
+ .cn-shell .cn-round-role{font-size:13px}
+ .cn-shell .cn-round-role span{font-size:12px}
+ .cn-shell .cn-board-area>header{gap:4px;font-size:13px}
+ .cn-shell .cn-board-area>header small{font-size:11px}
+ .cn-shell .cn-card-grid{gap:4px}
+ .cn-shell .cn-word-card{height:104px;padding:2px;border-radius:6px}
+ .cn-shell .cn-card-face{border-radius:4px}
+ .cn-shell .cn-card-select{padding:2px}
+ .cn-shell .cn-card-word{font-size:clamp(11px,2.9vw,15px);padding:3px 1px;line-height:1.24}
+ .cn-shell .cn-card-top{inset-inline:0;top:1px}
+ .cn-shell .cn-card-confirm{padding:7px}
+ .cn-shell .cn-turn-panel{padding:9px 10px;gap:7px}
+ .cn-shell .cn-turn-panel .cn-count-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-current-clue{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ .cn-shell .cn-current-clue small{grid-column:1/-1;text-align:start;font-size:11px}
+ .cn-shell .cn-current-clue span{font-size:11px}
+ .cn-shell .cn-current-clue strong{text-align:start;min-width:0}
+ .cn-shell .cn-team-grid{gap:8px}
+ .cn-shell .cn-team{padding:8px}
+ .cn-shell .cn-role{padding:8px;gap:5px}
+ .cn-shell .cn-role-heading b{font-size:12px}
+ .cn-shell .cn-role-heading small{font-size:10px}
+ .cn-shell .cn-role-bottom{gap:3px}
+ .cn-shell .cn-presence{font-size:10px;padding:3px 5px}
+ .cn-shell .cn-player-name{font-size:14px}
+ .cn-shell .cn-lobby-actions .btn{padding:8px 10px}
+ .cn-shell .cn-promo-art{min-height:210px}
+ .cn-shell .cn-game-result h2{font-size:19px}
+ .cn-shell .cn-result-actions>.btn{padding:8px 12px}
+}
+@media(max-width:350px){
+ .cn-shell .cn-team-grid{grid-template-columns:minmax(0,1fr)}
+ .cn-shell .cn-word-card{height:112px}
+ .cn-shell .cn-card-word{font-size:11px}
+ .cn-shell .cn-card-top:has(.cn-card-confirm) .cn-mark{width:10px;height:10px}
+}
+/* Landscape phones: board and controls side by side; vertical scrolling is allowed. */
+@media(orientation:landscape) and (min-width:650px) and (max-width:950px) and (max-height:520px){
+ .cn-shell .cn-content{padding:10px 12px 16px;gap:8px}
+ .cn-shell .cn-header{padding:0}
+ .cn-shell .cn-qa-banner{padding:5px 8px}
+ .cn-shell .cn-score-row{grid-template-columns:minmax(0,1fr) minmax(100px,1fr) minmax(0,1fr);gap:6px}
+ .cn-shell .cn-round-role{grid-column:auto;grid-row:auto;font-size:12px}
+ .cn-shell .cn-round-role span{font-size:11px}
+ .cn-shell .cn-game-score{padding:5px 7px;gap:5px}
+ .cn-shell .cn-score-counter strong{font-size:22px}
+ .cn-shell .cn-game-layout{grid-template-columns:minmax(0,1fr) minmax(200px,31%);gap:10px}
+ .cn-shell .cn-game-sidebar{display:grid;grid-column:2;grid-row:1;gap:8px}
+ .cn-shell .cn-board-area{grid-column:1;grid-row:1}
+ .cn-shell .cn-turn-panel,.cn-shell .cn-game-log{grid-row:auto}
+ .cn-shell .cn-card-grid{gap:4px}
+ .cn-shell .cn-word-card{height:92px;padding:3px}
+ .cn-shell .cn-card-word{font-size:clamp(11px,1.7vw,14px)}
+ .cn-shell .cn-turn-panel{padding:8px;gap:6px}
+ .cn-shell .cn-turn-panel .cn-count-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-turn-panel{grid-template-columns:minmax(0,1fr)}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-current-clue{grid-template-columns:minmax(0,1fr);gap:3px}
+ .cn-shell .cn-game[data-cn-phase="guess"] .cn-turn-panel>.cn-board-rules{grid-column:1;justify-self:start}
+ .cn-shell .cn-log-scroll{max-height:150px}
+}
+/* Dialogs and portal overlays are outside cn-shell, so scope them by their unique cn-* names. */
+@media(max-width:1100px){
+ .cn-audio-dialog,.cn-rules-dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+ .cn-audio-close,.cn-rules-x{width:44px;height:44px;flex:none}
+ .cn-audio-preview button,.cn-audio-dialog>.btn,.cn-rules-dialog>.btn{min-height:44px}
+ .cn-mission-card button{min-height:44px}
+ .cn-reveal-layer{overflow:hidden}
+ .cn-reveal-caption{max-width:calc(100vw - 24px);white-space:normal;overflow-wrap:anywhere}
+ .cn55-title,.cn55-verdict{max-width:calc(100vw - 24px);white-space:normal;width:max-content}
+}
+@media(max-width:600px){
+ .cn55-stage{width:100%;height:auto;max-height:100dvh}
+ .cn55-title{top:18%}
+ .cn55-verdict{bottom:18%;font-size:16px}
+ .cn-victory-panel,.cn-mission-card{width:calc(100vw - 28px);max-height:calc(100dvh - 28px);padding:16px;gap:6px}
+ .cn-victory-character{height:clamp(90px,22vh,140px)}
+ .cn-victory-panel h2{font-size:19px}
+ .cn-victory-panel p{font-size:12px}
+ .cn-turn-flash{top:65px}
+ .cn-flying-word{font-size:12px}
+}
+@media(max-height:520px) and (max-width:1100px){
+ .cn55-stage{width:min(100vw,calc(100dvh * 1.88235));height:auto;max-height:100dvh}
+ .cn55-title{top:9%;gap:2px}
+ .cn55-title strong{font-size:clamp(14px,2.6vh,21px)}
+ .cn55-title small{font-size:9px}
+ .cn55-verdict{bottom:9%;font-size:clamp(13px,3vh,19px)}
+ .cn-victory-panel,.cn-mission-card{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 20px);padding:10px 16px;gap:4px}
+ .cn-victory-character{height:clamp(50px,21dvh,92px)}
+ .cn-victory-panel strong,.cn-mission-card strong{font-size:22px}
+ .cn-victory-panel h2{font-size:17px}
+ .cn-win-seal{width:26px;height:26px;font-size:14px}
+ .cn-mission-agents img{max-height:70px}
+ .cn-turn-flash{top:42px}
+ .cn-reveal-caption{top:auto;bottom:8px}
+}
