@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "label": "production health uses restricted DB, public release off",
+      "passed": true
+    },
+    {
+      "label": "production create denied while release is off",
+      "passed": true
+    },
+    {
+      "label": "production state denied while release is off",
+      "passed": true
+    },
+    {
+      "label": "production rejects wrong origin",
+      "passed": true
+    },
+    {
+      "label": "QA preflight healthy and enabled",
+      "passed": true
+    },
+    {
+      "label": "QA register cn60host",
+      "passed": false
+    }
+  ],
+  "passed": 5,
+  "failed": 1,
+  "closed": false,
+  "productionWrites": false
+}
