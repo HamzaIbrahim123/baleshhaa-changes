@@ -1,0 +1,44 @@
+name: Bundle 60 live security and performance preflight
+on:
+  push:
+    branches: [bundle-60-changes-only]
+    paths: ['.github/workflows/live-bundle60.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bundle60-live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Production locked and QA authentication preflight
+        env:
+          CN_QA_PREFLIGHT: 'YES'
+        run: node qa/codenames-release-smoke.mjs
+      - name: Bounded QA load with account-bound sessions
+        env:
+          CN_QA_LOAD: 'YES'
+        run: node qa/codenames-release-load.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bundle60-live-reports
+          path: |
+            bundle60-live-results.json
+            bundle60-load-results.json
+      - name: Preserve measured reports
+        if: always()
+        run: |
+          mkdir -p qa/reports
+          cp bundle60-*-results.json qa/reports/
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f qa/reports/bundle60-*-results.json
+          git commit -m "Bundle 60 live preflight measured reports"
+          git push origin HEAD:bundle-60-changes-only
