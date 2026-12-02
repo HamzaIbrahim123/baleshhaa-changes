@@ -1,0 +1,17 @@
+name: Bundle 60 QA auth diagnostic
+on:
+  push:
+    branches: [bundle-60-changes-only]
+    paths: ['.github/workflows/auth-diagnostic60.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node qa/codenames-auth-diagnostic.mjs
